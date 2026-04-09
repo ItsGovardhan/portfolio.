@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GOVARDHAN | Lead Systems Architect</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #030508;
+            --card-bg: rgba(10, 15, 25, 0.7);
+            --accent: #3b82f6; /* Electric Blue */
+            --accent-glow: rgba(59, 130, 246, 0.4);
+            --silver: #e2e8f0;
+            --text-dim: #94a3b8;
+            --font-h: 'Space Grotesk', sans-serif;
+            --font-b: 'Outfit', sans-serif;
+            --border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--silver);
+            font-family: var(--font-b);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Animated Background --- */
+        .scanline {
+            width: 100%; height: 100px;
+            z-index: 10;
+            background: linear-gradient(0deg, rgba(0,0,0,0) 0%, rgba(59, 130, 246, 0.05) 50%, rgba(0,0,0,0) 100%);
+            opacity: 0.1; position: fixed; bottom: 100%;
+            animation: scan 8s linear infinite;
+        }
+        @keyframes scan { to { bottom: -100px; } }
+
+        /* --- Navigation --- */
+        header {
+            position: fixed; top: 0; width: 100%;
+            padding: 20px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            background: rgba(3, 5, 8, 0.8);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: var(--border);
+        }
+
+        .brand {
+            font-family: var(--font-h);
+            font-weight: 700;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            color: var(--accent);
+            text-transform: uppercase;
+        }
+
+        /* --- Hero --- */
+        .hero {
+            height: 100vh;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            background: radial-gradient(circle at center, #0a101a 0%, #030508 100%);
+        }
+
+        .hero h1 {
+            font-family: var(--font-h);
+            font-size: clamp(2.5rem, 10vw, 6rem);
+            font-weight: 700;
+            line-height: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .hero span {
+            color: transparent;
+            -webkit-text-stroke: 1px var(--accent);
+            text-shadow: 0 0 30px var(--accent-glow);
+        }
+
+        /* --- Stats Row --- */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 20px; margin-top: 50px; width: 100%; max-width: 800px;
+        }
+
+        .stat-item h2 { font-family: var(--font-h); font-size: 2.5rem; color: var(--accent); }
+        .stat-item p { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text-dim); }
+
+        /* --- Sections --- */
+        .section { padding: 100px 8%; }
+        .section-tag { color: var(--accent); font-weight: 700; letter-spacing: 3px; font-size: 0.7rem; margin-bottom: 10px; display: block;}
+        .section-title { font-family: var(--font-h); font-size: 2.5rem; margin-bottom: 40px; }
+
+        /* --- Glass Cards --- */
+        .glass-card {
+            background: var(--card-bg);
+            border: var(--border);
+            padding: 40px;
+            border-radius: 20px;
+            transition: 0.4s var(--ease);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--accent); opacity: 0; transition: 0.3s;
+        }
+
+        .glass-card:hover {
+            background: rgba(15, 23, 42, 0.9);
+            transform: translateY(-10px);
+            border-color: var(--accent);
+        }
+
+        .glass-card:hover::before { opacity: 1; }
+
+        /* --- Trusted Grid --- */
+        .creator-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .creator-item {
+            padding: 20px; background: rgba(255,255,255,0.03);
+            border-radius: 12px; text-align: center; font-weight: 700;
+            border: var(--border); transition: 0.3s;
+        }
+        .creator-item:hover { background: var(--accent); color: #000; }
+
+        /* --- Services --- */
+        .services-wrapper {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Footer/Contact --- */
+        .contact-box {
+            background: linear-gradient(135deg, #0a192f 0%, #030508 100%);
+            border: 1px solid var(--accent);
+            text-align: center; padding: 60px; border-radius: 30px;
+        }
+
+        .btn {
+            display: inline-block; padding: 15px 40px;
+            background: var(--accent); color: white;
+            text-decoration: none; border-radius: 50px;
+            font-weight: 700; font-family: var(--font-h);
+            margin-top: 30px; box-shadow: 0 10px 20px var(--accent-glow);
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.05); filter: brightness(1.2); }
+
+        /* --- Reveal Animation --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3.5rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scanline"></div>
+
+    <header>
+        <div class="brand">GOVARDHAN.ARCH</div>
+        <div style="font-size: 0.6rem; letter-spacing: 2px;">STATUS: <span style="color: var(--accent);">STABLE</span></div>
+    </header>
+
+    <section class="hero section">
+        <div class="reveal">
+            <span class="section-tag">WELCOME TO THE ECOSYSTEM</span>
+            <h1>HI, I AM <span>GOVARDHAN</span></h1>
+            <p style="max-width: 600px; color: var(--text-dim);">A professional Systems Architect specialized in high-retention server infrastructures and algorithmic automation. I transform communities into digital powerhouses.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h2 class="counter" data-target="135">0</h2>
+                    <p>Servers Deployed</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="6">0</h2>
+                    <p>Custom Bots</p>
+                </div>
+                <div class="stat-item">
+                    <h2 class="counter" data-target="100">0</h2>
+                    <p>% Security Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <span class="section-tag">TRUSTED BY CONTENT CREATORS</span>
+        <h2 class="section-title">Worked For</h2>
+        <div class="creator-grid reveal">
+            <div class="creator-item">Calcium Playzz</div>
+            <div class="creator-item">H4rdikPlayzzz</div>
+            <div class="creator-item">Strom YT</div>
+            <div class="creator-item">Nexus Gaming</div>
+            <div class="creator-item">Titan Community</div>
+            <div class="creator-item">Hyper Esports</div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="glass-card reveal" style="border-left: 5px solid var(--accent);">
+            <span class="section-tag">STRATEGIC BOND</span>
+            <h2 class="section-title" style="font-size: 1.8rem; margin-bottom: 10px;">RajveerXEntity Partnership</h2>
+            <p>I work in close synchronization with <strong>RajveerXEntity</strong>, a premier infrastructure developer. Together, we combine high-level logic and visual design to deliver the most robust Discord ecosystems on the market.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <span class="section-tag">SERVICES</span>
+        <h2 class="section-title">Core Protocols</h2>
+        <div class="services-wrapper">
+            <div class="glass-card reveal">
+                <h3 style="margin-bottom: 15px; font-family: var(--font-h);">Bot Architecture</h3>
+                <p>Full-cycle development of custom Python & Node.js bots. If you can imagine the logic, I can build the entity.</p>
+            </div>
+            <div class="glass-card reveal">
+                <h3 style="margin-bottom: 15px; font-family: var(--font-h);">System Hardening</h3>
+                <p>Implementation of anti-nuke protocols, granular permission layers, and logic-based moderation gates.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <div class="contact-box reveal">
+            <h2 class="section-title" style="margin-bottom: 10px;">INITIALIZE LINK</h2>
+            <p>Available for high-priority commissions and architectural consulting.</p>
+            
+            <div style="margin-top: 30px;">
+                <p style="font-family: var(--font-h); font-size: 1.2rem; color: var(--accent);">DISCORD: skiiddai</p>
+                <a href="mailto:contact@govardhan.arch" class="btn">SEND SECURE MESSAGE</a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 50px; text-align: center; color: #2d3748; font-size: 0.8rem; letter-spacing: 3px;">
+        DESIGNED BY GOVARDHAN &bull; &copy; 2024 SYSTEM ARCHITECTS
+    </footer>
+
+    <script>
+        // Reveal on Scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Counter Logic
+        const counters = document.querySelectorAll('.counter');
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const speed = 100;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(updateCount, 20);
+                } else {
+                    counter.innerText = target + (target > 100 ? "+" : "");
+                }
+            };
+            
+            // Only trigger when visible
+            const countObserver = new IntersectionObserver((entries) => {
+                if(entries[0].isIntersecting) updateCount();
+            });
+            countObserver.observe(counter);
+        });
+    </script>
+</body>
+</html>
+
